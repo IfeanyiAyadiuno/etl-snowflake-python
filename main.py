@@ -30,11 +30,11 @@ SCHEMA = os.getenv("MSSQL_SCHEMA", "stg")
 
 # Natural keys per table for idempotent upsert (delete-then-insert for newest 10)
 KEYS = {
-    "meter_orifice_entries": ["METERID", "DTTM"],
+    "meter_orifice_entries": ["IDRECPARENT", "DTTM"],
     "unit_comp_params": ["IDRECPARENT", "DTTM"],
-    "well_ratios": ["UNITID", "DTTM"],
-    "meter_orifice_ecf": ["METERID", "DTTM"],
-    "well_daily_gathered": ["UNITID", "DTTM"],
+    "well_ratios": ["IDRECPARENT", "DTTM"],
+    "meter_orifice_ecf": ["IDRECPARENT", "DTTM"],
+    "well_daily_gathered": ["IDRECPARENT", "DTTM"],
     "unit_alloc_monthday": ["IDRECCOMP", "DTTM"],
     "comp_gath_monthday_calc": ["IDRECCOMP", "DTTM"],
 }

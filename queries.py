@@ -5,47 +5,74 @@ NEWEST_N = 10
 
 QUERIES = {
     "meter_orifice_entries": f"""
-        SELECT METERID, DTTM::TIMESTAMP_NTZ AS DTTM, VOLENTERGAS, DURONOR
-        FROM PACIFICCANBRIAM_PV30.UNITSMETRIC.METERORIFICEENTRIES_V1
+        SELECT 
+            IDRECPARENT,
+            DTTM,
+            VOLENTERGAS,
+            DURONOR 
+        FROM PACIFICCANBRIAM_PV30.UNITSMETRIC.pvUnitMeterOrificeEntry
         ;
     """,
 
     "unit_comp_params": f"""
-        SELECT IDRECPARENT, DTTM::TIMESTAMP_NTZ AS DTTM, PRESTUB, PRESCAS, SZCHOKE
-        FROM PACIFICCANBRIAM_PV30.UNITSMETRIC.PVUNITCOMPPARAM
+        SELECT 
+            IDRECPARENT,
+            DTTM,
+            PRESTUB,
+            PRESCAS,
+            SZCHOKE 
+        FROM PACIFICCANBRIAM_PV30.UNITSMETRIC.pvUnitCompParam
+
         ;
     """,
 
     "well_ratios": f"""
-        SELECT UNITID, DTTM::TIMESTAMP_NTZ AS DTTM, CGR, WGR
-        FROM PACIFICCANBRIAM_PV30.UNITSMETRIC.WELLRATIOS_V1
+        SELECT 
+            IDRECPARENT, 
+            DTTM,
+            CGR,
+            WGR 
+        FROM PACIFICCANBRIAM_PV30.UNITSMETRIC.pvUnitCompRatios
         ;
     """,
 
     "meter_orifice_ecf": f"""
-        SELECT METERID, DTTM::TIMESTAMP_NTZ AS DTTM, EFFLUENTCORRFACT
-        FROM PACIFICCANBRIAM_PV30.UNITSMETRIC.METERORIFICEECF_V1
+        SELECT 
+            IDRECPARENT,
+            DTTM,
+            EFFLUENTFACTOR 
+        FROM PACIFICCANBRIAM_PV30.UNITSMETRIC.pvUnitMeterOrificeEcf
         ;
     """,
 
     "well_daily_gathered": f"""
-        SELECT UNITID, DTTM::TIMESTAMP_NTZ AS DTTM, RATEHCLIQ, RATEGAS
-        FROM PACIFICCANBRIAM_PV30.UNITSMETRIC.WELLDAILYGATHERED_V1
+        SELECT 
+            IDRECPARENT,
+            DTTM,
+            RATEHCLIQ,
+            RATEGAS 
+        FROM PACIFICCANBRIAM_PV30.UNITSMETRIC.pvUnitCompGathMonthDayCalc
         ;
     """,
 
     "unit_alloc_monthday": f"""
-        SELECT IDRECCOMP, DTTM::TIMESTAMP_NTZ AS DTTM,
-               VOLNEWPRODALLOCGAS, VOLNEWPRODALLOCCOND,
-               VOLPRODALLOCWATER, VOLNEWPRODALLOCNGL,
-               VolProdGathGas, VOLPRODGATHHCLIQ
-        FROM PACIFICCANBRIAM_PV30.UNITSMETRIC.PVUNITALLOCMONTHDAY
+        SELECT 
+            IDRECCOMP,DTTM,
+            VOLNEWPRODALLOCGAS,VOLNEWPRODALLOCCOND,
+            VOLPRODALLOCWATER,VOLNEWPRODALLOCNGL,
+            VolProdGathGas,VOLPRODGATHHCLIQ 
+        FROM PACIFICCANBRIAM_PV30.UNITSMETRIC.pvUnitAllocMonthDay
         ;
     """,
 
     "comp_gath_monthday_calc": f"""
-        SELECT IDRECCOMP, DTTM::TIMESTAMP_NTZ AS DTTM, VOLWATER
-        FROM PACIFICCANBRIAM_PV30.PACIFICCANBRIAM_PV30_DBO.PVT_PVUNITCOMPGATHMONTHDAYCALC
+        SELECT 
+            IDRECCOMP, 
+            DTTM, 
+            VOLWATER
+        FROM PACIFICCANBRIAM_PV30.UNITSMETRIC.pvUnitCompGathMonthDayCalc
         ;
     """,
 }
+
+
